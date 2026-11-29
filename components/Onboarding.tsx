@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useStore } from "@/lib/store";
-import { LANGUAGES } from "@/lib/languages";
+import { LANGUAGES, isDemoLang } from "@/lib/languages";
 import { ASK_LANGUAGE, phrases } from "@/lib/phrases";
 import { speak } from "@/lib/audio/speak";
 import { findLanguageName } from "@/lib/voice/commands";
@@ -38,11 +38,11 @@ export default function Onboarding() {
     }
     setHeard(r.text);
     // A spoken language name wins; otherwise reply in whatever language they spoke.
-    // Only the six best-supported languages are offered.
+    // Only the six best-supported languages are offered, and the demo allows just DEMO_LANGS.
     const top = (c: string | null | undefined) => (c && LANGUAGES.some((l) => l.top && l.code === c) ? c : null);
     const code = top(findLanguageName(r.text)) ?? top(r.language);
-    if (code) return confirm(code);
-    setHint("Didn’t catch the language. Tap one below.");
+    if (isDemoLang(code)) return confirm(code);
+    setHint(code ? "Only Hindi is available in this demo. Tap हिन्दी below." : "Didn’t catch the language. Tap हिन्दी below.");
   }
 
   return (
@@ -65,7 +65,7 @@ export default function Onboarding() {
         <div className="flex items-center gap-3.5 rounded-[20px] bg-mist px-3.5 py-3">
           <MicButton size="sm" state={voice.state} onClick={onMic} label="Say your language" />
           <span className="text-[15px] font-bold leading-snug">
-            Tap and say <b>“Hindi”</b>, <b>“Tamil”</b> or <b>“বাংলা”</b>. Or pick one below.
+            Tap and say <b>“Hindi”</b>. Or pick it below.
           </span>
         </div>
         {heard && <div className="bubble-me self-end text-[15px]">“{heard}”</div>}

@@ -38,6 +38,10 @@ export const LANGUAGES: Language[] = [
 
 export const DEFAULT_LANG = "hi-IN";
 
+/** Languages that can be picked in the public demo. The rest show greyed out. */
+export const DEMO_LANGS: readonly string[] = ["hi-IN"];
+export const isDemoLang = (code: string | null | undefined): code is string => !!code && DEMO_LANGS.includes(code);
+
 export function getLanguage(code: string | null | undefined): Language {
   return LANGUAGES.find((l) => l.code === code) ?? LANGUAGES[0];
 }

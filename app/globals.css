@@ -104,7 +104,8 @@ body {
   .tile { border: 2px solid var(--color-line); border-radius: 16px; background: #fff; box-shadow: 0 4px 0 var(--color-line); text-align: left; cursor: pointer; transition: transform 70ms ease; }
   .tile:hover { border-color: var(--color-violet-line); }
   .tile:active { transform: translateY(4px); box-shadow: none; }
-  .tile-on { border-color: var(--color-violet); background: var(--color-violet-tint); box-shadow: 0 4px 0 var(--color-violet); color: var(--color-violet-dark); }
+  .tile:disabled { background: var(--color-track); border-color: var(--color-line); box-shadow: none; color: var(--color-muted); opacity: 0.55; filter: grayscale(1); cursor: not-allowed; transform: none; }
+  .tile-on {border-color: var(--color-violet); background: var(--color-violet-tint); box-shadow: 0 4px 0 var(--color-violet); color: var(--color-violet-dark); }
 
   .input { height: 48px; border: 2px solid var(--color-line); border-radius: 16px; background: var(--color-mist); padding: 0 14px; font-weight: 600; font-size: 15px; color: var(--color-ink); outline: none; }
   .input:focus { border-color: var(--color-violet); background: #fff; }

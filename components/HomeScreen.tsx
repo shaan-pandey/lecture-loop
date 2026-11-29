@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
-import { getLanguage } from "@/lib/languages";
+import { getLanguage, isDemoLang } from "@/lib/languages";
 import { useVoice } from "@/lib/voice/useVoice";
 import { findSubject, matchCommand, type Command } from "@/lib/voice/commands";
 import { phrases } from "@/lib/phrases";
@@ -114,6 +114,7 @@ export default function HomeScreen() {
         return go("lectures");
       }
       case "language":
+        if (cmd.lang && !isDemoLang(cmd.lang)) return say("Abhi demo mein sirf Hindi available hai.");
         if (cmd.lang) {
           setLang(cmd.lang);
           const np = phrases(cmd.lang);

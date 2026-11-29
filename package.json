@@ -16,6 +16,7 @@
   "dependencies": {
     "@ai-sdk/elevenlabs": "^3.0.90",
     "@ai-sdk/openai": "^4.0.125",
+    "@vercel/analytics": "^2.0.1",
     "ai": "^7.0.184",
     "next": "^16.4.6",
     "react": "^19.3.1",
