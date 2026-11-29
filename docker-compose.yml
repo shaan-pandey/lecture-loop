@@ -1,0 +1,10 @@
+services:
+  lecture-loop:
+    build: .
+    ports:
+      - "3000:3000"
+    # Keys are optional: the app starts and shows its Home screen without a .env file.
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped

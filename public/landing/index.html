@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture Loop · A learning companion that speaks the way India learns</title>
+<meta name="description" content="Lecture Loop is a voice-first AI companion that helps students understand lectures, clear doubts, stay on top of academic deadlines and prepare for exams, at their own pace, in their own language.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Da+2:wght@700&family=Baloo+Tammudu+2:wght@700&family=Baloo+Thambi+2:wght@700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/landing/styles.css">
+<link rel="icon" href="/icon.svg">
+</head>
+<body>
+
+<!-- Shared SVG: Bolu poses and icons (ported from components/Bolu.tsx and components/Icon.tsx) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="b-ears">
+      <path d="M62 60 C24 50 12 92 24 120 C34 142 60 140 72 122 Z" fill="#8D7EF7"/>
+      <path d="M60 72 C35 66 28 95 36 113 C43 127 57 125 64 115 Z" fill="#FFC2D6"/>
+      <path d="M138 60 C176 50 188 92 176 120 C166 142 140 140 128 122 Z" fill="#8D7EF7"/>
+      <path d="M140 72 C165 66 172 95 164 113 C157 127 143 125 136 115 Z" fill="#FFC2D6"/>
+    </g>
+    <g id="b-body">
+      <ellipse cx="100" cy="148" rx="44" ry="36" fill="#A497FF"/>
+      <ellipse cx="100" cy="157" rx="26" ry="19" fill="#C9C0FF"/>
+      <ellipse cx="78" cy="178" rx="15" ry="9" fill="#A497FF"/>
+      <ellipse cx="122" cy="178" rx="15" ry="9" fill="#A497FF"/>
+      <g fill="#fff" opacity=".85"><circle cx="71" cy="180" r="2.2"/><circle cx="77" cy="182" r="2.2"/><circle cx="123" cy="182" r="2.2"/><circle cx="129" cy="180" r="2.2"/></g>
+    </g>
+    <g id="b-head">
+      <ellipse cx="100" cy="92" rx="48" ry="44" fill="#B9AEFF"/>
+      <ellipse cx="84" cy="62" rx="18" ry="8" fill="#fff" opacity=".3"/>
+      <g transform="rotate(-32 152 54)">
+        <rect x="138" y="50" width="30" height="8" rx="2" fill="#FFB020"/>
+        <rect x="132" y="50" width="7" height="8" rx="2" fill="#FF8FA3"/>
+        <path d="M168 50 L178 54 L168 58 Z" fill="#F5D7A1"/>
+        <path d="M175 52.8 L178 54 L175 55.2 Z" fill="#231C3D"/>
+      </g>
+    </g>
+    <g id="b-eyes"><ellipse cx="82" cy="90" rx="11" ry="13" fill="#fff"/><ellipse cx="118" cy="90" rx="11" ry="13" fill="#fff"/></g>
+    <g id="b-cheeks"><ellipse cx="67" cy="110" rx="7" ry="4.5" fill="#FF9DBB" opacity=".75"/><ellipse cx="133" cy="110" rx="7" ry="4.5" fill="#FF9DBB" opacity=".75"/></g>
+    <g id="b-trunk">
+      <path d="M100 100 C99 118 100 128 108 134 C114 138 121 135 121 129" fill="none" stroke="#B9AEFF" stroke-width="15" stroke-linecap="round"/>
+      <path d="M95 114 h10 M96 121 h10" stroke="#A497FF" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="b-arms-down" fill="#A497FF">
+      <ellipse cx="60" cy="148" rx="10" ry="16" transform="rotate(20 60 148)"/>
+      <ellipse cx="140" cy="148" rx="10" ry="16" transform="rotate(-20 140 148)"/>
+    </g>
+  </defs>
+
+  <symbol id="bolu-wave" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="188" rx="54" ry="8" fill="#231C3D" opacity=".08"/>
+    <use href="#b-ears"/><use href="#b-body"/>
+    <ellipse cx="60" cy="148" rx="10" ry="16" fill="#A497FF" transform="rotate(20 60 148)"/>
+    <ellipse cx="150" cy="122" rx="10" ry="17" fill="#A497FF" transform="rotate(-40 150 122)"/>
+    <path d="M168 104 q8 5 5 15" fill="none" stroke="#FFB020" stroke-width="4" stroke-linecap="round"/>
+    <path d="M176 96 q11 8 7 22" fill="none" stroke="#FFB020" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    <use href="#b-head"/><use href="#b-eyes"/>
+    <circle cx="84" cy="92" r="7" fill="#231C3D"/><circle cx="120" cy="92" r="7" fill="#231C3D"/>
+    <circle cx="86.5" cy="89" r="2.4" fill="#fff"/><circle cx="122.5" cy="89" r="2.4" fill="#fff"/>
+    <use href="#b-cheeks"/>
+    <path d="M83 119 Q88 125 93 120" fill="none" stroke="#231C3D" stroke-width="2.6" stroke-linecap="round"/>
+    <use href="#b-trunk"/>
+  </symbol>
+
+  <symbol id="bolu-listen" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="188" rx="54" ry="8" fill="#231C3D" opacity=".08"/>
+    <g fill="none" stroke="#FFB020" stroke-width="5" stroke-linecap="round">
+      <path d="M20 70 q-12 22 0 44"/><path d="M8 60 q-16 32 0 64" opacity=".55"/>
+      <path d="M180 70 q12 22 0 44"/><path d="M192 60 q16 32 0 64" opacity=".55"/>
+    </g>
+    <path d="M64 58 C18 38 0 88 14 124 C26 150 60 146 72 124 Z" fill="#8D7EF7"/>
+    <path d="M61 70 C30 58 18 94 27 117 C35 134 56 131 64 117 Z" fill="#FFC2D6"/>
+    <path d="M136 58 C182 38 200 88 186 124 C174 150 140 146 128 124 Z" fill="#8D7EF7"/>
+    <path d="M139 70 C170 58 182 94 173 117 C165 134 144 131 136 117 Z" fill="#FFC2D6"/>
+    <use href="#b-body"/><use href="#b-arms-down"/><use href="#b-head"/><use href="#b-eyes"/>
+    <circle cx="82" cy="87" r="7.5" fill="#231C3D"/><circle cx="118" cy="87" r="7.5" fill="#231C3D"/>
+    <circle cx="84.7" cy="83.8" r="2.55" fill="#fff"/><circle cx="120.7" cy="83.8" r="2.55" fill="#fff"/>
+    <use href="#b-cheeks"/>
+    <ellipse cx="88" cy="121" rx="3.6" ry="4.4" fill="#7A2E4A"/>
+    <use href="#b-trunk"/>
+  </symbol>
+
+  <symbol id="bolu-think" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="188" rx="54" ry="8" fill="#231C3D" opacity=".08"/>
+    <use href="#b-ears"/><use href="#b-body"/><use href="#b-arms-down"/><use href="#b-head"/><use href="#b-eyes"/>
+    <circle cx="78" cy="86" r="7" fill="#231C3D"/><circle cx="114" cy="86" r="7" fill="#231C3D"/>
+    <circle cx="80.5" cy="83" r="2.4" fill="#fff"/><circle cx="116.5" cy="83" r="2.4" fill="#fff"/>
+    <use href="#b-cheeks"/>
+    <path d="M83 119 Q88 125 93 120" fill="none" stroke="#231C3D" stroke-width="2.6" stroke-linecap="round"/>
+    <use href="#b-trunk"/>
+    <g fill="#D4CCFF"><circle cx="150" cy="38" r="4"/><circle cx="162" cy="24" r="5.5"/><circle cx="178" cy="10" r="7"/></g>
+  </symbol>
+
+  <symbol id="bolu-cheer" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="188" rx="54" ry="8" fill="#231C3D" opacity=".08"/>
+    <use href="#b-ears"/><use href="#b-body"/>
+    <g fill="#A497FF">
+      <ellipse cx="50" cy="122" rx="10" ry="17" transform="rotate(40 50 122)"/>
+      <ellipse cx="150" cy="122" rx="10" ry="17" transform="rotate(-40 150 122)"/>
+    </g>
+    <use href="#b-head"/>
+    <path d="M71 93 Q82 80 93 93 M107 93 Q118 80 129 93" fill="none" stroke="#231C3D" stroke-width="4.5" stroke-linecap="round"/>
+    <use href="#b-cheeks"/>
+    <path d="M80 116 Q88 132 96 116 Z" fill="#7A2E4A"/>
+    <path d="M84 123 Q88 127 92 123" fill="#FF8FA3"/>
+    <path d="M102 102 C114 104 130 96 136 80 C140 70 134 62 127 66" fill="none" stroke="#B9AEFF" stroke-width="15" stroke-linecap="round"/>
+    <path d="M118 96 l4 8" stroke="#A497FF" stroke-width="2" stroke-linecap="round"/>
+    <rect x="24" y="30" width="9" height="5" rx="2" fill="#FFB020" transform="rotate(-25 28 32)"/>
+    <rect x="166" y="22" width="9" height="5" rx="2" fill="#1DB87A" transform="rotate(30 170 24)"/>
+    <circle cx="44" cy="12" r="4" fill="#FF8FA3"/>
+    <circle cx="150" cy="8" r="3.5" fill="#1A8FDB"/>
+    <rect x="182" y="52" width="8" height="5" rx="2" fill="#FF8FA3" transform="rotate(-20 186 54)"/>
+    <rect x="8" y="64" width="8" height="5" rx="2" fill="#1A8FDB" transform="rotate(40 12 66)"/>
+  </symbol>
+
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-tasks" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-4 0-6.5-2.6-6.5-6 0-4 3.5-6 4-10 2.5 1.5 4 3.5 4.5 6 .8-.8 1.3-2 1.4-3 1.9 1.6 3.1 4 3.1 7 0 3.4-2.5 6-6.5 6z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top" aria-label="Lecture Loop home">
+      <svg class="brand-bolu" viewBox="0 0 200 200" aria-hidden="true"><use href="#bolu-wave"/></svg>
+      <span>Lecture Loop</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#day">A day with Bolu</a>
+      <a href="#why">Why voice</a>
+      <a href="#try">Try the demo</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" data-app-link href="/app">Open the app</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="pill">
+        <span class="pill-dot"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></span>
+        India Runs on Voice · Scaler × Wispr Flow
+      </p>
+      <h1>A learning companion that <span class="hl-violet">speaks the way</span> <span class="hl-under">India learns.</span></h1>
+      <p class="lede">Lecture Loop is a voice-first AI companion that helps students understand lectures, clear doubts, stay on top of academic deadlines and prepare for exams, at their own pace, in their own language.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" data-app-link href="/app">
+          Try the DBMS demo
+          <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </a>
+        <a class="text-link" href="#how">See how it works <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <svg class="hero-bolu bob" viewBox="0 0 200 200" role="img" aria-label="Bolu the elephant listening"><use href="#bolu-listen"/></svg>
+      <article class="mock" aria-label="Example: a live DBMS lecture in Lecture Loop">
+        <header class="mock-head">
+          <div>
+            <p class="label">DBMS · Today 10:00</p>
+            <p class="mock-title">Normalization: 1NF, 2NF, 3NF</p>
+          </div>
+          <span class="rec"><i class="rec-dot blink"></i>Rec 17:24</span>
+        </header>
+        <div class="mock-tabs" role="tablist" aria-label="Lecture views">
+          <button type="button" role="tab" id="tab-transcript" aria-controls="panel-transcript" aria-selected="true">Transcript</button>
+          <button type="button" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" tabindex="-1">Notes</button>
+          <button type="button" role="tab" id="tab-terms" aria-controls="panel-terms" aria-selected="false" tabindex="-1">Terms <b class="count">3</b></button>
+          <button type="button" role="tab" id="tab-tasks" aria-controls="panel-tasks" aria-selected="false" tabindex="-1">Tasks <b class="count">2</b></button>
+        </div>
+
+        <div class="mock-body">
+        <div class="mock-panels">
+          <div class="mock-panel" role="tabpanel" id="panel-transcript" aria-labelledby="tab-transcript">
+            <ol class="transcript">
+              <li><span class="ts">04:10</span><p>First normal form, 1NF. Rule: har column mein <mark class="term-mark">atomic</mark> value honi chahiye. Ek cell mein ek hi value.</p></li>
+              <li><span class="ts">05:45</span><p>Kuch tables mein <mark class="term-mark">candidate key</mark> ek se zyada ho sakti hain. X arrow Y, yeh functional dependency hai.</p></li>
+              <li class="unclear"><span class="ts">06:42</span><p>[unclear]</p></li>
+              <li><span class="ts">16:20</span><p>Important announcement. <mark class="due-mark">Kal 2 baje</mark> DBMS ka class test hai, normalization aur ER model pe.</p></li>
+            </ol>
+          </div>
+
+          <div class="mock-panel" role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" hidden>
+            <div class="notes-bar">
+              <span class="seg"><span class="on">As spoken</span><span lang="hi">हिन्दी</span><span>English</span></span>
+              <span class="notes-meta">Cornell notes</span>
+            </div>
+            <div class="cornell">
+              <p class="c-head">Questions</p><p class="c-head">Notes</p>
+              <p class="c-q">Normalization kyun karte hain?</p>
+              <p class="c-n">Redundancy kam karo, update, insert aur delete anomalies hatao.</p>
+              <p class="c-q">1NF ka rule kya hai?</p>
+              <p class="c-n">Har cell mein atomic (ek) value, koi repeating group nahi.</p>
+              <p class="c-q">2NF mein kya hatate hain?</p>
+              <p class="c-n">Partial dependency. CourseName sirf CourseID pe depend, toh alag Course table.</p>
+            </div>
+            <p class="c-sum"><b>Summary</b> 1NF atomic values, 2NF no partial dependency, 3NF no transitive dependency.</p>
+          </div>
+
+          <div class="mock-panel" role="tabpanel" id="panel-terms" aria-labelledby="tab-terms" hidden>
+            <p class="panel-note">Words the teacher used but didn't explain.</p>
+            <ul class="terms">
+              <li><div class="term-top"><b>Functional dependency</b><span class="ts">05:45</span></div><p>Ek column ki value se doosre column ki value pakki pata chal jaaye. Jaise RollNo → Name.</p></li>
+              <li><div class="term-top"><b>Candidate key</b><span class="ts">05:45</span></div><p>Woh column jo har row ko alag pehchaan sake. Inmein se ek primary key banti hai.</p></li>
+              <li><div class="term-top"><b>BCNF</b><span class="ts">15:30</span></div><p>3NF se thoda strict: har dependency ka left side candidate key ho.</p></li>
+            </ul>
+          </div>
+
+          <div class="mock-panel" role="tabpanel" id="panel-tasks" aria-labelledby="tab-tasks" hidden>
+            <p class="panel-note">Deadlines said out loud in class, with real dates.</p>
+            <ul class="tasks">
+              <li>
+                <span class="task-ic f-rose"><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg></span>
+                <div><b>DBMS class test: normalization &amp; ER model</b><p>“kal 2 baje” · <span class="ts">16:20</span></p></div>
+                <span class="chip chip-marigold" data-task-status>Wed · 2 PM?</span>
+              </li>
+              <li>
+                <span class="task-ic f-sky"><svg class="i" aria-hidden="true"><use href="#i-tasks"/></svg></span>
+                <div><b>Normalize a library schema to 3NF</b><p>“Monday tak” · <span class="ts">17:20</span></p></div>
+                <span class="chip chip-violet">Mon</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ask" aria-live="polite" data-ask-box>
+          <div class="ask-row">
+            <span class="speaker"><svg class="i" aria-hidden="true"><use href="#i-volume"/></svg></span>
+            <p class="bubble" data-ask-text>DBMS class test, kal dopahar 2 baje. Calendar mein add karun?</p>
+          </div>
+          <div class="ask-actions" data-ask-actions>
+            <button type="button" class="btn btn-success btn-xs" data-ask="yes"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Haan</button>
+            <button type="button" class="btn btn-secondary btn-xs" data-ask="no">Nahi</button>
+          </div>
+        </div>
+        </div>
+      </article>
+      <p class="float-chip" aria-hidden="true"><svg class="i"><use href="#i-calendar"/></svg>Wed, 2:00 PM</p>
+    </div>
+  </div>
+</section>
+
+<!-- Problem -->
+<section class="section" id="problem">
+  <div class="wrap">
+    <p class="eyebrow">The problem</p>
+    <h2>One hour of class. <span class="soft">So much left unresolved.</span></h2>
+    <div class="features">
+      <article class="feature card">
+        <span class="f-icon f-violet"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>
+        <h3>Incomplete notes</h3>
+        <p>More time goes into writing than understanding.</p>
+      </article>
+      <article class="feature card">
+        <span class="f-icon f-rose"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>
+        <h3>Unanswered doubts</h3>
+        <p>Something didn't make sense, but asking in front of the whole class felt hard.</p>
+      </article>
+      <article class="feature card">
+        <span class="f-icon f-leaf"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+        <h3>Missed instructions</h3>
+        <p>Was the test tomorrow? What time did the professor say?</p>
+      </article>
+      <article class="feature card">
+        <span class="f-icon f-marigold"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg></span>
+        <h3>Difficult revision</h3>
+        <p>Half-finished notes don't help much with concepts you never fully understood.</p>
+      </article>
+    </div>
+    <p class="statement">Once class ends, students are largely on their own. The problem isn't just capturing what was taught. <b>It's having the support to actually learn from it.</b></p>
+    <div class="evidence">
+      <div><p class="ev-num">~50%</p><p class="ev-text">of spoken lecture content that isn't on the board goes unrecorded in students' notes.</p><p class="ev-src">Locke, The Journal of Educational Research</p></div>
+      <div><p class="ev-num">47.7%</p><p class="ev-text">of surveyed undergraduate science students never asked a question in large classes all semester.</p><p class="ev-src">Nadile et al., PLOS ONE, 2021</p></div>
+      <div><p class="ev-num">57%</p><p class="ev-text">of urban Indian internet users prefer content in Indic languages.</p><p class="ev-src">IAMAI–Kantar, Internet in India 2024</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- The loop -->
+<section class="section section-tint" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>From listening to learning. <span class="soft">One continuous loop.</span></h2>
+    <ol class="steps">
+      <li class="step card">
+        <span class="step-num">01</span>
+        <h3>Attend</h3>
+        <p>Tap the mic and focus on class while Bolu captures the lecture. Hinglish stays Hinglish, and anything too noisy is marked <b>[unclear]</b>, not guessed.</p>
+        <p class="snip">“delta S equal to Q by T”</p>
+      </li>
+      <li class="step card">
+        <span class="step-num">02</span>
+        <h3>Understand</h3>
+        <p>Get structured Cornell notes and plain explanations of the terms the professor didn't explain.</p>
+        <p class="snip">6 questions · 3 terms</p>
+      </li>
+      <li class="step card">
+        <span class="step-num">03</span>
+        <h3>Remember</h3>
+        <p>Tests, assignments and deadlines are picked up automatically. Bolu reads each one back before it goes to your calendar.</p>
+        <p class="snip">“Haan, add karo”</p>
+      </li>
+      <li class="step card">
+        <span class="step-num">04</span>
+        <h3>Clarify</h3>
+        <p>Ask a doubt by voice. Answers come from what your professor actually taught, with the timestamp.</p>
+        <p class="snip">From class · 03:25</p>
+      </li>
+      <li class="step card">
+        <span class="step-num">05</span>
+        <h3>Revise</h3>
+        <p>Practise with a spoken quiz on that lecture. Answer out loud, the way you'd answer a friend.</p>
+        <p class="snip">“Doosra wala”</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- A day with Bolu -->
+<section class="section" id="day">
+  <div class="wrap">
+    <p class="eyebrow">A day with Bolu</p>
+    <h2>Five everyday moments. <span class="soft">No typing required.</span></h2>
+    <ol class="day-grid">
+      <li class="day card">
+        <p class="day-time"><span class="chip chip-marigold">10:00 AM</span><span class="day-tag">Before class</span></p>
+        <p class="day-tap"><span class="mic mic-sm"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></span>Taps the mic to start</p>
+        <div class="voice"><p class="wave-row" aria-hidden="true"><svg class="play"><use href="#i-play"/></svg><span class="wave"><i style="--h:0.45"></i><i style="--h:0.4"></i><i style="--h:1"></i><i style="--h:1"></i><i style="--h:0.5"></i><i style="--h:0.6"></i><i style="--h:0.4"></i><i style="--h:0.9"></i><i style="--h:0.4"></i><i style="--h:1"></i><i style="--h:0.35"></i><i style="--h:1"></i><i style="--h:0.5"></i><i style="--h:0.8"></i></span></p><p class="voice-text" lang="hi"><span class="sr-only">Bolu: </span>Class शुरू हो गई है। आप lecture पर ध्यान दो!</p></div>
+      </li>
+      <li class="day card">
+        <p class="day-time"><span class="chip chip-marigold">11:00 AM</span><span class="day-tag">After class</span></p>
+        <div class="voice voice-me"><p class="wave-row" aria-hidden="true"><svg class="play"><use href="#i-play"/></svg><span class="wave"><i style="--h:0.6"></i><i style="--h:0.45"></i><i style="--h:0.7"></i><i style="--h:0.35"></i><i style="--h:0.4"></i><i style="--h:0.9"></i><i style="--h:0.4"></i><i style="--h:0.6"></i><i style="--h:1"></i><i style="--h:0.35"></i></span></p><p class="voice-text" lang="hi"><span class="sr-only">You: </span>आज class में क्या-क्या पढ़ाया?</p></div>
+        <div class="voice"><p class="wave-row" aria-hidden="true"><svg class="play"><use href="#i-play"/></svg><span class="wave"><i style="--h:0.9"></i><i style="--h:0.7"></i><i style="--h:0.6"></i><i style="--h:0.8"></i><i style="--h:1"></i><i style="--h:0.8"></i><i style="--h:0.6"></i><i style="--h:0.55"></i><i style="--h:0.5"></i><i style="--h:0.45"></i><i style="--h:0.5"></i><i style="--h:0.4"></i><i style="--h:1"></i><i style="--h:0.55"></i><i style="--h:0.9"></i><i style="--h:0.8"></i><i style="--h:0.6"></i><i style="--h:0.8"></i><i style="--h:0.55"></i><i style="--h:1"></i></span></p><p class="voice-text" lang="hi"><span class="sr-only">Bolu: </span>आज हमने Normalization, data redundancy और Second Normal Form पढ़ा।</p></div>
+      </li>
+      <li class="day card">
+        <p class="day-time"><span class="chip chip-marigold">11:05 AM</span><span class="day-tag">Deadlines</span></p>
+        <div class="voice voice-me"><p class="wave-row" aria-hidden="true"><svg class="play"><use href="#i-play"/></svg><span class="wave"><i style="--h:0.9"></i><i style="--h:0.5"></i><i style="--h:0.35"></i><i style="--h:0.4"></i><i style="--h:0.7"></i><i style="--h:0.7"></i><i style="--h:0.4"></i><i style="--h:0.5"></i><i style="--h:0.4"></i><i style="--h:0.9"></i></span></p><p class="voice-text" lang="hi"><span class="sr-only">You: </span>कल कोई test है क्या?</p></div>
+        <div class="voice"><p class="wave-row" aria-hidden="true"><svg class="play"><use href="#i-play"/></svg><span class="wave"><i style="--h:0.4"></i><i style="--h:0.4"></i><i style="--h:0.9"></i><i style="--h:0.7"></i><i style="--h:0.45"></i><i style="--h:0.6"></i><i style="--h:0.45"></i><i style="--h:0.8"></i><i style="--h:0.7"></i><i style="--h:0.35"></i><i style="--h:0.4"></i><i style="--h:0.9"></i><i style="--h:1"></i><i style="--h:0.6"></i><i style="--h:0.6"></i><i style="--h:0.6"></i><i style="--h:1"></i><i style="--h:0.8"></i><i style="--h:1"></i></span></p><p class="voice-text" lang="hi"><span class="sr-only">Bolu: </span>हाँ! DBMS का test दो बजे है। सुबह या दोपहर, confirm करोगे?</p></div>
+      </li>
+      <li class="day card">
+        <p class="day-time"><span class="chip chip-marigold">5:00 PM</span><span class="day-tag">Clearing doubts</span></p>
+        <div class="voice voice-me"><p class="wave-row" aria-hidden="true"><svg class="play"><use href="#i-play"/></svg><span class="wave"><i style="--h:0.7"></i><i style="--h:0.35"></i><i style="--h:1"></i><i style="--h:0.4"></i><i style="--h:0.5"></i><i style="--h:1"></i><i style="--h:0.35"></i><i style="--h:1"></i><i style="--h:1"></i><i style="--h:0.7"></i><i style="--h:0.35"></i><i style="--h:0.5"></i><i style="--h:0.35"></i></span></p><p class="voice-text" lang="hi"><span class="sr-only">You: </span>Partial dependency एक example से समझाओ।</p></div>
+        <div class="voice"><p class="wave-row" aria-hidden="true"><svg class="play"><use href="#i-play"/></svg><span class="wave"><i style="--h:0.8"></i><i style="--h:0.4"></i><i style="--h:0.4"></i><i style="--h:0.55"></i><i style="--h:0.8"></i><i style="--h:0.4"></i><i style="--h:0.35"></i><i style="--h:0.55"></i><i style="--h:1"></i><i style="--h:0.8"></i><i style="--h:0.55"></i><i style="--h:0.7"></i><i style="--h:0.6"></i></span></p><p class="voice-text" lang="hi"><span class="sr-only">Bolu: </span>चलो, आज की class के example से समझते हैं।</p></div>
+      </li>
+      <li class="day card">
+        <p class="day-time"><span class="chip chip-marigold">9:00 PM</span><span class="day-tag">Before the test</span></p>
+        <div class="voice voice-me"><p class="wave-row" aria-hidden="true"><svg class="play"><use href="#i-play"/></svg><span class="wave"><i style="--h:0.9"></i><i style="--h:0.45"></i><i style="--h:0.55"></i><i style="--h:0.7"></i><i style="--h:0.45"></i><i style="--h:0.9"></i><i style="--h:0.4"></i><i style="--h:1"></i><i style="--h:0.55"></i><i style="--h:0.9"></i></span></p><p class="voice-text" lang="hi"><span class="sr-only">You: </span>Bolu, मेरा quiz लो।</p></div>
+        <div class="voice"><p class="wave-row" aria-hidden="true"><svg class="play"><use href="#i-play"/></svg><span class="wave"><i style="--h:0.35"></i><i style="--h:0.8"></i><i style="--h:0.6"></i><i style="--h:0.45"></i><i style="--h:1"></i><i style="--h:0.4"></i><i style="--h:0.8"></i><i style="--h:0.35"></i><i style="--h:0.5"></i><i style="--h:0.55"></i><i style="--h:0.45"></i><i style="--h:0.5"></i><i style="--h:0.7"></i><i style="--h:0.7"></i><i style="--h:0.8"></i><i style="--h:0.4"></i><i style="--h:0.45"></i></span></p><p class="voice-text" lang="hi"><span class="sr-only">Bolu: </span>चलो देखते हैं आज की class कितनी याद है। पहला सवाल...</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Why voice -->
+<section class="section section-tint" id="why">
+  <div class="wrap why-grid">
+    <div>
+      <p class="eyebrow">Why voice</p>
+      <h2>India doesn't learn in one language. <span class="soft">Why should its learning tools expect it to?</span></h2>
+      <p class="problem">Students switch languages while thinking, speaking and learning. Most learning tools are still typing-led or built around one language. On Lecture Loop, voice isn't a feature. It's the interface.</p>
+      <ol class="reasons">
+        <li>
+          <span class="reason-num">1</span>
+          <div><h3>Speak naturally</h3><p>No perfect prompt to write, no unfamiliar terms to type.</p></div>
+        </li>
+        <li>
+          <span class="reason-num">2</span>
+          <div><h3>Mix languages freely</h3><p>Switch between English and your language mid-sentence. The transcript keeps it as spoken.</p></div>
+        </li>
+        <li>
+          <span class="reason-num">3</span>
+          <div><h3>Learn conversationally</h3><p>Ask follow-ups, listen to explanations and answer quizzes aloud.</p></div>
+        </li>
+        <li>
+          <span class="reason-num">4</span>
+          <div><h3>Ask without hesitation</h3><p>A private, patient companion, so going back to the basics never feels awkward.</p></div>
+        </li>
+      </ol>
+    </div>
+
+    <article class="mock chat" aria-label="Example: asking Bolu a doubt about the DBMS lecture">
+      <header class="mock-head">
+        <div class="chat-title">
+          <svg class="chat-bolu" viewBox="0 0 200 200" aria-hidden="true"><use href="#bolu-think"/></svg>
+          <div>
+            <p class="mock-title">Ask a doubt</p>
+            <p class="sub">Answers from today's DBMS class</p>
+          </div>
+        </div>
+      </header>
+      <div class="chat-body">
+        <p class="bubble-me">Ma'am ne normalization ke baare mein kya bola?</p>
+        <div class="bot">
+          <p class="bubble">Ma'am ne bola normalization ka goal hai redundancy kam karna aur update, insert, delete anomalies hatana, table ko chhote sahi tables mein tod ke.</p>
+          <span class="chip chip-violet"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>From class · 03:25</span>
+        </div>
+        <p class="bubble-me">Photosynthesis kya hota hai?</p>
+        <div class="bot">
+          <p class="bubble">Yeh aaj ki class mein nahi padhaya gaya. Short mein: paudhe sunlight, paani aur CO₂ se apna khana banate hain.</p>
+          <span class="chip chip-rose">Not from class</span>
+        </div>
+      </div>
+      <footer class="chat-foot" aria-hidden="true">
+        <span class="mic"><svg class="i"><use href="#i-mic"/></svg></span>
+        <span class="chat-hint">Hold to ask in Hindi, English or any mix</span>
+      </footer>
+    </article>
+  </div>
+</section>
+
+<!-- Differentiation -->
+<section class="section" id="different">
+  <div class="wrap">
+    <p class="eyebrow">Why Lecture Loop</p>
+    <h2>Built for the classroom India actually has.</h2>
+    <div class="features">
+      <article class="feature card">
+        <span class="f-icon f-violet"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span>
+        <h3>Multilingual by default</h3>
+        <p>Code-mixed speech is kept as it was said, not forced into English.</p>
+      </article>
+      <article class="feature card">
+        <span class="f-icon f-marigold"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>
+        <h3>Knows your classroom</h3>
+        <p>Answers come from your actual lecture, with timestamped references.</p>
+      </article>
+      <article class="feature card">
+        <span class="f-icon f-sky"><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+        <h3>Works on everyday devices</h3>
+        <p>Runs in the browser. No account needed to get started.</p>
+      </article>
+      <article class="feature card">
+        <span class="f-icon f-leaf"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <h3>You stay in control</h3>
+        <p>Every voice action has a tap alternative, and nothing reaches your calendar without your yes.</p>
+      </article>
+    </div>
+    <p class="statement">Not just a transcription tool. Not just a generic AI tutor. <b>A companion that knows what happened in your classroom.</b></p>
+
+    <div class="langs card-flat">
+      <div class="langs-head">
+        <span class="f-icon f-violet"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span>
+        <div>
+          <h3>All 22 scheduled Indian languages</h3>
+          <p>Pick any of them for transcripts and notes. Hindi, Bengali, Marathi, Telugu, Tamil and Indian English also get hand-written replies and voice commands.</p>
+        </div>
+      </div>
+      <ul class="lang-list" aria-label="Some supported languages">
+        <li lang="hi">हिन्दी</li><li lang="bn">বাংলা</li><li lang="mr">मराठी</li><li lang="te">తెలుగు</li><li lang="ta">தமிழ்</li><li lang="gu">ગુજરાતી</li><li lang="kn">ಕನ್ನಡ</li><li lang="ml">മലയാളം</li><li lang="pa">ਪੰਜਾਬੀ</li><li lang="or">ଓଡ଼ିଆ</li><li lang="as">অসমীয়া</li><li lang="ur">اردو</li><li class="more">+ 10 more</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Try it -->
+<section class="section section-tint" id="try">
+  <div class="wrap">
+    <p class="eyebrow">Try it in two minutes</p>
+    <h2>Open the DBMS demo. <span class="soft">No keys, no sign-in, no microphone needed.</span></h2>
+    <div class="drills">
+      <a class="drill card" data-app-link href="/app">
+        <span class="f-icon f-violet"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>
+        <h3>Read the lecture</h3>
+        <p>A 25-minute Hinglish class on 1NF, 2NF and 3NF, with notes, terms and transcript ready.</p>
+        <span class="drill-go">Open notes <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+      </a>
+      <a class="drill card" data-app-link href="/app">
+        <span class="f-icon f-leaf"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+        <h3>Say yes to a deadline</h3>
+        <p>Bolu asks AM or PM for “kal 2 baje”, then whether to add the test and homework.</p>
+        <span class="drill-go">Confirm tasks <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+      </a>
+      <a class="drill card" data-app-link href="/app">
+        <span class="f-icon f-rose"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>
+        <h3>Ask a doubt</h3>
+        <p>Try “Normalization ke baare mein kya bola?”, then “Photosynthesis kya hota hai?”</p>
+        <span class="drill-go">Ask Bolu <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+      </a>
+      <a class="drill card" data-app-link href="/app">
+        <span class="f-icon f-sky"><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg></span>
+        <h3>Quiz before the test</h3>
+        <p>Five questions on the lecture. Answer out loud and get your score at the end.</p>
+        <span class="drill-go">Start quiz <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Closing CTA -->
+<section class="section" id="cta">
+  <div class="wrap">
+    <div class="cta">
+      <svg class="cta-bolu" viewBox="0 0 200 200" role="img" aria-label="Bolu cheering"><use href="#bolu-cheer"/></svg>
+      <div class="cta-copy">
+        <h2>The class ends. The learning shouldn't.</h2>
+        <p>Understand what was taught, ask when you have a doubt, check what you forgot and practise before the exam. In your own language, at your own pace.</p>
+      </div>
+      <a class="btn btn-white" data-app-link href="/app">Open Lecture Loop <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <a class="brand" href="#top">
+      <svg class="brand-bolu" viewBox="0 0 200 200" aria-hidden="true"><use href="#bolu-wave"/></svg>
+      <span>Lecture Loop</span>
+    </a>
+    <p>A learning companion that speaks the way India learns. Built for <b>India Runs on Voice</b> (Scaler × Wispr Flow).</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#how">How it works</a>
+      <a href="#why">Why voice</a>
+      <a data-app-link href="/app">Open the app</a>
+    </nav>
+  </div>
+</footer>
+
+
+<script>
+  // Where every "Open the app" / demo link points. Change this one line when the app moves.
+  const APP_URL = "/app";
+  document.querySelectorAll("[data-app-link]").forEach((a) => { a.href = APP_URL; });
+
+  // Hero mockup tabs: Transcript / Notes / Terms / Tasks.
+  const tabs = [...document.querySelectorAll('.mock-tabs [role="tab"]')];
+  const askBox = document.querySelector("[data-ask-box]");
+  function selectTab(tab, focus) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    // The calendar question belongs to the transcript and tasks views.
+    askBox.hidden = !["tab-transcript", "tab-tasks"].includes(tab.id);
+    if (focus) tab.focus();
+  }
+  // Keep the card the same height on every tab so the hero doesn't jump.
+  const mockBody = document.querySelector(".mock-body");
+  function lockHeight() {
+    const current = tabs.find((t) => t.getAttribute("aria-selected") === "true");
+    mockBody.style.minHeight = "0";
+    let max = 0;
+    tabs.forEach((t) => { selectTab(t); max = Math.max(max, mockBody.offsetHeight); });
+    selectTab(current);
+    mockBody.style.minHeight = max + "px";
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (e.key === "Home") { e.preventDefault(); selectTab(tabs[0], true); }
+      else if (e.key === "End") { e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
+      else if (step) { e.preventDefault(); selectTab(tabs[(i + step + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  lockHeight();
+  document.fonts && document.fonts.ready.then(lockHeight);
+  let resizeTimer;
+  addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(lockHeight, 150); });
+
+  // Haan / Nahi on the calendar question.
+  const askText = document.querySelector("[data-ask-text]");
+  const askActions = document.querySelector("[data-ask-actions]");
+  const taskStatus = document.querySelector("[data-task-status]");
+  const original = { text: askText.textContent, status: taskStatus.textContent, cls: taskStatus.className, actions: askActions.innerHTML };
+  function bindAsk() {
+    askActions.querySelectorAll("[data-ask]").forEach((b) => b.addEventListener("click", () => answer(b.dataset.ask === "yes")));
+  }
+  function answer(yes) {
+    askText.textContent = yes ? "Ho gaya! Class test Wed, 2:00 PM pe calendar mein add kar diya." : "Theek hai, calendar mein add nahi kiya.";
+    taskStatus.textContent = yes ? "Added · Wed 2 PM" : "Not added";
+    taskStatus.className = "chip " + (yes ? "chip-leaf" : "chip-rose");
+    askActions.innerHTML = '<button type="button" class="btn btn-secondary btn-xs" data-ask-reset>Undo</button>';
+    askActions.querySelector("[data-ask-reset]").addEventListener("click", () => {
+      askText.textContent = original.text;
+      taskStatus.textContent = original.status;
+      taskStatus.className = original.cls;
+      askActions.innerHTML = original.actions;
+      bindAsk();
+    });
+  }
+  bindAsk();
+</script>
+</body>
+</html>

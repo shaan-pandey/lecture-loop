@@ -1,0 +1,143 @@
+{
+  "subject": "DBMS",
+  "title": "Normalization: 1NF, 2NF, 3NF",
+  "startHour": 10,
+  "durationSec": 1500,
+  "segments": [
+    { "t": 0, "text": "Good morning everyone. Aaj ka topic hai normalization, DBMS ka sabse important chapter. Exam mein har saal aata hai." },
+    { "t": 38, "text": "Pehle samjho problem kya hai. Ek table socho, Student_Course, jismein student ka naam, course ka naam, faculty ka naam aur department, sab ek hi table mein daal diya." },
+    { "t": 92, "text": "Ab agar Sharma sir ka department change hua, toh sau rows mein update karna padega. Ek bhi row miss hui toh data inconsistent. Isko bolte hain update anomaly." },
+    { "t": 140, "text": "Insertion anomaly: naya course add karna hai lekin abhi koi student enroll nahi hua, toh row hi nahi bana sakte. Deletion anomaly: last student ne course chhoda, row delete ki, aur course ki information bhi chali gayi." },
+    { "t": 205, "text": "Normalization ka goal simple hai: redundancy kam karo aur yeh teeno anomalies hatao, table ko chhote, sahi tables mein tod ke." },
+    { "t": 250, "text": "First normal form, 1NF. Rule: har column mein atomic value honi chahiye. Ek cell mein ek hi value." },
+    { "t": 291, "text": "Matlab phone number column mein do numbers comma laga ke mat daalo. Repeating groups nahi chahiye. Alag row banao ya alag table." },
+    { "t": 345, "text": "Ab aage badhne se pehle yaad rakho, har table ka primary key hota hai, aur kuch tables mein candidate key ek se zyada ho sakti hain. Notation likho, X arrow Y, yeh functional dependency hai." },
+    { "t": 402, "text": "[unclear]", "unclear": true },
+    { "t": 420, "text": "Second normal form, 2NF. Table 1NF mein hona chahiye aur koi partial dependency nahi honi chahiye." },
+    { "t": 466, "text": "Partial dependency kya hai? Jab primary key composite ho, jaise StudentID aur CourseID dono milke, aur koi non-key column sirf ek part pe depend kare. Jaise CourseName sirf CourseID pe depend karta hai, StudentID pe nahi." },
+    { "t": 540, "text": "Solution: CourseName ko alag Course table mein le jao, CourseID ke saath. Enrollment table mein sirf StudentID, CourseID aur grade rakho." },
+    { "t": 610, "text": "Third normal form, 3NF. Table 2NF mein ho aur transitive dependency na ho. Non-key column kisi doosre non-key column pe depend nahi karna chahiye." },
+    { "t": 672, "text": "Example: StudentID se DeptID milta hai, aur DeptID se DeptName. Toh DeptName ko Student table se nikal ke Department table banao." },
+    { "t": 735, "text": "Ek line mein yaad rakho: har non-key column key pe depend kare, poori key pe depend kare, aur key ke alawa kisi pe nahi." },
+    { "t": 790, "text": "Common mistake: students sochte hain jitna zyada normalize karo utna better. Galat. Zyada tables matlab zyada joins, aur queries slow ho sakti hain." },
+    { "t": 850, "text": "Isliye reporting aur analytics systems mein kabhi kabhi jaan boojh ke denormalize karte hain, speed ke liye. Trade-off samajhna zaroori hai." },
+    { "t": 930, "text": "Next class mein hum BCNF aur 4NF karenge, wahan aur strict rules hain." },
+    { "t": 980, "text": "Achha, important announcement. Kal 2 baje DBMS ka class test hai, normalization aur ER model pe. Sab log time pe aana." },
+    { "t": 1040, "text": "Aur homework: library management system ka schema banao aur usko 3NF tak normalize karke Monday tak submit karna hai." },
+    { "t": 1110, "text": "Koi doubt? Theek hai, milte hain kal. Thank you." }
+  ],
+  "notes": {
+    "original": {
+      "questions": [
+        "Normalization kyun karte hain?",
+        "Teen anomalies kaun si hain?",
+        "1NF ka rule kya hai?",
+        "2NF mein kya hatate hain?",
+        "3NF mein transitive dependency kya hai?",
+        "Zyada normalization ka nuksaan kya hai?"
+      ],
+      "bullets": [
+        "Sab data ek table mein = redundancy + anomalies (Student_Course example).",
+        "Update anomaly: ek change ke liye bahut saari rows update karni padti hain.",
+        "Insertion anomaly: bina student ke naya course add nahi kar sakte. Deletion anomaly: last student hataya toh course ki info bhi gayi.",
+        "Goal: redundancy kam karo, anomalies hatao, tables ko sahi chhote tables mein todo.",
+        "1NF: har cell mein atomic (ek) value, koi repeating group nahi.",
+        "Functional dependency notation: X → Y.",
+        "2NF: 1NF + koi partial dependency nahi (composite key ke ek part pe depend karna).",
+        "Example: CourseName sirf CourseID pe depend → alag Course table banao.",
+        "3NF: 2NF + koi transitive dependency nahi (StudentID → DeptID → DeptName → Department table alag).",
+        "Yaad rakho: non-key column key pe, poori key pe, aur sirf key pe depend kare.",
+        "Over-normalization = zyada joins = slow queries. Reporting mein kabhi denormalize karte hain."
+      ],
+      "summary": [
+        "Normalization redundancy aur update/insert/delete anomalies hatata hai.",
+        "1NF atomic values, 2NF no partial dependency, 3NF no transitive dependency.",
+        "Zyada normalization se joins badhte hain, isliye trade-off samjho."
+      ]
+    },
+    "translations": {
+      "en-IN": {
+        "questions": [
+          "Why do we normalize?",
+          "What are the three anomalies?",
+          "What is the rule for 1NF?",
+          "What does 2NF remove?",
+          "What is a transitive dependency in 3NF?",
+          "What is the downside of over-normalizing?"
+        ],
+        "bullets": [
+          "All data in one table = redundancy + anomalies (the Student_Course example).",
+          "Update anomaly: one change means updating many rows.",
+          "Insertion anomaly: you can't add a course without a student. Deletion anomaly: removing the last student also loses the course's details.",
+          "Goal: reduce redundancy and remove anomalies by splitting into smaller, correct tables.",
+          "1NF: every cell holds one atomic value, no repeating groups.",
+          "Functional dependency notation: X → Y.",
+          "2NF: 1NF + no partial dependency (depending on only part of a composite key).",
+          "Example: CourseName depends only on CourseID → move it to a separate Course table.",
+          "3NF: 2NF + no transitive dependency (StudentID → DeptID → DeptName → separate Department table).",
+          "Remember: every non-key column depends on the key, the whole key, and nothing but the key.",
+          "Over-normalization = more joins = slower queries. Reporting systems sometimes denormalize."
+        ],
+        "summary": [
+          "Normalization removes redundancy and update/insert/delete anomalies.",
+          "1NF: atomic values. 2NF: no partial dependency. 3NF: no transitive dependency.",
+          "Too much normalization adds joins, so understand the trade-off."
+        ]
+      },
+      "hi-IN": {
+        "questions": [
+          "नॉर्मलाइज़ेशन क्यों करते हैं?",
+          "तीन विसंगतियाँ (anomalies) कौन-सी हैं?",
+          "1NF का नियम क्या है?",
+          "2NF में क्या हटाते हैं?",
+          "3NF में ट्रांज़िटिव डिपेंडेंसी क्या है?",
+          "ज़्यादा नॉर्मलाइज़ेशन का नुकसान क्या है?"
+        ],
+        "bullets": [
+          "सारा डेटा एक टेबल में = दोहराव + विसंगतियाँ (Student_Course उदाहरण)।",
+          "अपडेट विसंगति: एक बदलाव के लिए कई पंक्तियाँ बदलनी पड़ती हैं।",
+          "इंसर्शन विसंगति: बिना छात्र के नया कोर्स नहीं जोड़ सकते। डिलीशन विसंगति: आख़िरी छात्र हटाया तो कोर्स की जानकारी भी गई।",
+          "लक्ष्य: दोहराव घटाना और विसंगतियाँ हटाना, टेबल को सही छोटी टेबलों में बाँटकर।",
+          "1NF: हर सेल में एक ही (एटॉमिक) मान, कोई दोहराए समूह नहीं।",
+          "फ़ंक्शनल डिपेंडेंसी का संकेत: X → Y।",
+          "2NF: 1NF + कोई आंशिक निर्भरता नहीं (कम्पोज़िट की के एक हिस्से पर निर्भर होना)।",
+          "उदाहरण: CourseName सिर्फ़ CourseID पर निर्भर → अलग Course टेबल।",
+          "3NF: 2NF + कोई ट्रांज़िटिव निर्भरता नहीं (StudentID → DeptID → DeptName → अलग Department टेबल)।",
+          "याद रखें: हर नॉन-की कॉलम की पर, पूरी की पर, और सिर्फ़ की पर निर्भर हो।",
+          "ज़्यादा नॉर्मलाइज़ेशन = ज़्यादा joins = धीमी क्वेरी। रिपोर्टिंग में कभी डीनॉर्मलाइज़ करते हैं।"
+        ],
+        "summary": [
+          "नॉर्मलाइज़ेशन दोहराव और अपडेट/इंसर्ट/डिलीट विसंगतियाँ हटाता है।",
+          "1NF एटॉमिक मान, 2NF कोई आंशिक निर्भरता नहीं, 3NF कोई ट्रांज़िटिव निर्भरता नहीं।",
+          "ज़्यादा नॉर्मलाइज़ेशन से joins बढ़ते हैं, इसलिए संतुलन समझें।"
+        ]
+      }
+    }
+  },
+  "terms": [
+    { "term": "Functional dependency", "t": 345, "explanation": "Jab ek column ki value se doosre column ki value pakki pata chal jaaye, use X → Y likhte hain.\nJaise RollNo → Name: roll number pata hai toh naam bhi pata hai." },
+    { "term": "Candidate key", "t": 345, "explanation": "Woh column (ya columns) jo har row ko alag pehchaan sake, aur jismein faltu column na ho.\nInmein se ek ko primary key chun lete hain." },
+    { "term": "BCNF", "t": 930, "explanation": "Boyce-Codd Normal Form: 3NF se thoda strict rule.\nHar functional dependency ka left side ek candidate key hona chahiye." }
+  ],
+  "tasks": [
+    { "kind": "test", "title": "DBMS class test: normalization & ER model", "dueText": "kal 2 baje", "dayOffset": 1, "time": "14:00", "ambiguousTime": true, "t": 980 },
+    { "kind": "homework", "title": "Normalize a library management schema to 3NF", "dueText": "Monday tak", "weekday": 1, "time": null, "ambiguousTime": false, "t": 1040 }
+  ],
+  "quiz": [
+    { "q": "1NF ka main rule kya hai?", "options": ["Har cell mein atomic value", "Koi foreign key nahi", "Sirf ek table", "Har column indexed"], "answerIndex": 0, "explanation": "Ma'am ne bola 1NF mein ek cell mein ek hi value, koi repeating group nahi." },
+    { "q": "2NF kaunsi dependency hatata hai?", "options": ["Transitive", "Partial", "Multivalued", "Join"], "answerIndex": 1, "explanation": "2NF mein partial dependency hatate hain, jaise CourseName sirf CourseID pe depend." },
+    { "q": "StudentID → DeptID → DeptName kis type ki dependency hai?", "options": ["Partial", "Full", "Transitive", "Trivial"], "answerIndex": 2, "explanation": "Non-key DeptName doosre non-key DeptID pe depend hai, yeh transitive dependency hai, 3NF hatata hai." },
+    { "q": "Last student ne course chhoda aur course ki info bhi chali gayi. Yeh kaunsi anomaly hai?", "options": ["Update", "Insertion", "Deletion", "Join"], "answerIndex": 2, "explanation": "Row delete karne se extra information bhi chali gayi, yeh deletion anomaly hai." },
+    { "q": "Zyada normalization ka nuksaan kya ho sakta hai?", "options": ["Data duplicate hota hai", "Zyada joins, slow queries", "Anomalies badhti hain", "Primary key nahi bachti"], "answerIndex": 1, "explanation": "Zyada tables matlab zyada joins, isliye reporting mein kabhi denormalize karte hain." }
+  ],
+  "doubts": [
+    { "keywords": ["normalization", "normalize", "kyun", "why", "goal"], "t": 205, "answer": "Ma'am ne bola normalization ka goal hai redundancy kam karna aur update, insertion, deletion anomalies hatana, table ko chhote sahi tables mein tod ke." },
+    { "keywords": ["anomaly", "anomalies", "update", "insertion", "deletion"], "t": 92, "answer": "Teen anomalies hain. Update: ek change ke liye bahut rows badalni padti hain. Insertion: bina student ke course add nahi hota. Deletion: last student hataya toh course ki info bhi gayi." },
+    { "keywords": ["1nf", "first", "atomic", "pehla"], "t": 250, "answer": "1NF ka rule: har column mein atomic value, matlab ek cell mein ek hi value. Phone numbers comma laga ke ek cell mein mat daalo." },
+    { "keywords": ["2nf", "second", "partial", "doosra", "dusra"], "t": 420, "answer": "2NF mein table 1NF mein ho aur partial dependency na ho. Jaise CourseName sirf CourseID pe depend karta hai, toh usko alag Course table mein le jao." },
+    { "keywords": ["3nf", "third", "transitive", "teesra"], "t": 610, "answer": "3NF mein transitive dependency hatate hain. StudentID se DeptID, DeptID se DeptName, toh DeptName ko alag Department table mein rakho." },
+    { "keywords": ["join", "joins", "slow", "denormal", "over"], "t": 790, "answer": "Ma'am ne bola zyada normalization se zyada joins lagte hain aur queries slow ho sakti hain. Isliye reporting mein kabhi jaan boojh ke denormalize karte hain." },
+    { "keywords": ["test", "exam", "homework", "kal", "assignment"], "t": 980, "answer": "Kal 2 baje DBMS ka class test hai, normalization aur ER model pe. Homework: library management schema ko 3NF tak normalize karke Monday tak submit karna hai." }
+  ],
+  "notFromClass": "Yeh topic is class mein cover nahi hua. General explanation ke liye AI key chahiye, abhi demo mode chal raha hai."
+}
